@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eee6d8">
+<meta name="application-name" content="Mi Vida Shoji">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Mi Vida — Edición Shoji Japonesa</title>
+<style>
+:root{
+ --bg:#eee6d8;--paper:#fbf6ec;--paper2:#f4ecdf;--ink:#292823;--muted:#81796d;
+ --line:#ded2bf;--plum:#80556e;--plum2:#a87991;--red:#a84f48;--green:#697b68;
+ --shadow:0 8px 24px #4a382014;--nav:#f6efe3eF;
+}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:linear-gradient(180deg,#e9dfcf,#f3ecdf 40%,#e9dfcf);color:var(--ink);font-family: ui-rounded,"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--plum2);outline-offset:2px}
+.app{min-height:100vh;padding-bottom:100px;max-width:760px;margin:auto;position:relative}
+.page{display:none;padding:calc(22px + env(safe-area-inset-top)) 17px 32px}.page.active{display:block}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding:2px 2px 15px;border-bottom:1px solid var(--line)}
+.brandname{font-family:Georgia,serif;font-size:27px;font-style:italic;letter-spacing:.2px}.seal{display:inline-grid;place-items:center;width:25px;height:25px;margin-left:5px;border:1px solid var(--red);color:var(--red);font-size:13px;font-style:normal}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-top:4px}
+.clock{background:#e5d9c8;border:1px solid #d5c6b1;padding:8px 11px;border-radius:12px;font-weight:750;color:#5e554b;font-variant-numeric:tabular-nums}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.kicker{color:var(--red);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:31px;font-weight:600;margin:4px 0 4px;letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:13px;padding:11px 15px;background:var(--plum);color:#fffaf3;font-weight:750;box-shadow:0 4px 10px #80556e22}
+.btn.light{background:#e9dece;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.red{background:#f3e2dc;color:#94453f;box-shadow:none}
+.btn.small{padding:7px 10px;font-size:12px;border-radius:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card + .card{margin-top:12px}.card h2,.card h3{font-family:Georgia,serif;font-weight:600;margin:0 0 12px}
+.card h2{font-size:19px}.card h3{font-size:16px}
+.hero{background:linear-gradient(135deg,#e4d5c3,#f8f0e4 70%);border:1px solid #d8c8b5;border-radius:23px;padding:19px;margin-bottom:13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-18px;top:-35px;width:145px;height:145px;border:1px solid #b9878a55;border-radius:50%;box-shadow:0 0 0 12px #b9878a10,0 0 0 25px #b9878a0c}
+.hero .label{font-size:10px;letter-spacing:.16em;color:var(--plum);font-weight:850}
+.hero h2{font-family:Georgia,serif;font-size:25px;font-weight:600;margin:7px 0}
+.hero p{font-size:13px;color:var(--muted);margin:0}
+.hero .next{margin-top:13px;padding-top:12px;border-top:1px solid #d6c5b4;color:#645b51;font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}
+.metric{background:#f8f2e8;border:1px solid var(--line);border-radius:15px;padding:12px 10px;box-shadow:var(--shadow)}
+.metric small{display:block;color:var(--muted);font-size:10px}.metric b{display:block;font-family:Georgia,serif;font-size:20px;margin-top:5px}
+.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e9dfd1}.row:last-child{border-bottom:0}
+.muted{color:var(--muted)}.empty{color:#958b7e;font-size:13px;padding:12px 0}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #e9dfd1}.item:last-child{border-bottom:0}
+.item-main{flex:1;min-width:0}.item-main strong{display:block;font-size:13px;font-weight:750}.item-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.item-time{font-size:12px;font-weight:800;color:var(--plum);min-width:48px}
+.iconbtn{border:1px solid #e2d4c6;background:#f7eee4;color:#98605e;border-radius:9px;width:31px;height:31px;font-size:15px;flex:none}
+.check{accent-color:var(--plum);width:18px;height:18px;flex:none}
+.done strong{text-decoration:line-through;color:#9a9185}
+.pill{display:inline-block;background:#eee4eb;color:#765269;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:750}
+.progress{height:8px;background:#e7ddcf;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--plum),#bd8da0);border-radius:20px}
+.field{margin:12px 0;min-width:0;width:100%}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select,.date-input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fffaf2;color:var(--ink);border:1px solid #d9cbbb;border-radius:11px;padding:11px;font-size:16px}
+.field input[type="date"],input.date-input{-webkit-appearance:none;appearance:none;min-width:0;width:100%;max-width:100%;box-sizing:border-box;display:block}
+.field textarea{min-height:220px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bottom{position:fixed;z-index:10;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,100%);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:var(--nav);backdrop-filter:blur(18px);border-top:1px solid #d9cebf;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav{border:0;background:transparent;color:#928879;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px}
+.nav .ico{font-size:20px}.nav span:last-child{font-size:10px}.nav.active{color:var(--plum);font-weight:800}.nav.active .ico{filter:drop-shadow(0 2px 5px #a8799144)}
+.modal{position:fixed;inset:0;background:#27231dcc;display:none;align-items:flex-end;justify-content:center;z-index:30;padding:0}.modal.open{display:flex}
+.sheet{width:min(600px,100%);max-height:90vh;overflow:auto;background:#f7efe3;border:1px solid #d8c8b5;border-radius:23px 23px 0 0;padding:21px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -15px 50px #21190f33}
+.sheet h2{font-family:Georgia,serif;font-weight:600;margin:0 0 15px}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);background:#3f3a35;color:#fff8ef;padding:11px 16px;border-radius:13px;z-index:40;transition:.25s;box-shadow:var(--shadow);font-size:13px}.toast.show{transform:translate(-50%,0)}
+.notearea{width:100%;min-height:48vh;border:0;outline:0;background:transparent;color:var(--ink);font:16px/1.65 Georgia,serif;resize:vertical}
+.helper{font-size:11px;color:var(--muted);line-height:1.5}
+.daily-phrases{display:grid;gap:9px}
+.phrase{background:linear-gradient(135deg,#fffaf2,#f3eadd);border:1px solid #e5d8c8;border-radius:14px;padding:12px 13px}
+.phrase-jp{font-family:Georgia,serif;color:var(--plum);font-size:17px;line-height:1.45;margin-bottom:5px}
+.phrase-es{font-size:12px;line-height:1.45;color:#514a42}
+.phrase-num{font-size:9px;letter-spacing:.12em;color:var(--red);font-weight:800;margin-bottom:5px}
+
+@media(min-width:620px){.page{padding-left:25px;padding-right:25px}.hero{padding:24px}.bottom{border-radius:18px 18px 0 0}}
+@media(max-width:390px){.metrics{gap:6px}.metric{padding:10px 7px}.metric b{font-size:17px}.heading h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="page active" id="inicio">
+ <div class="brand"><div><div class="brandname">Mi Vida <i class="seal">和</i></div><small>ORGANIZÁ · ENFOCÁ · AVANZÁ</small></div><div class="clock" id="clock">--:--</div></div>
+ <div class="heading"><div><div class="kicker">TU DÍA, A TU RITMO</div><h1 id="greeting">Mi día</h1><div class="sub" id="date"></div></div></div>
+ <div class="hero"><div class="label">AHORA</div><h2 id="now">Un momento para vos</h2><p id="nowDetail">Todavía no hay nada programado.</p><div class="next" id="next">Tu próxima actividad aparecerá acá.</div></div>
+ <div class="metrics">
+  <div class="metric"><small>Agenda de hoy</small><b id="metricEvents">0</b></div>
+  <div class="metric"><small>Pendientes</small><b id="metricTasks">0</b></div>
+  <div class="metric"><small>Recordatorios</small><b id="metricReminders">0</b></div>
+ </div>
+ <div class="stack">
+  <div class="card"><h2>今日 · Mi agenda</h2><div id="todayEvents"></div><button class="btn light small" onclick="openEvent()">＋ Agregar actividad</button></div>
+  <div class="card"><h2>☑ Pendientes</h2><div id="todayTasks"></div><button class="btn light small" onclick="newTask()">＋ Nuevo pendiente</button></div>
+  <div class="card"><h2>🌸 10 pensamientos para hoy</h2><p class="helper" id="phraseDate" style="margin:-5px 0 12px">Una pequeña inspiración para cada día.</p><div id="dailyPhrases" class="daily-phrases"></div><p class="helper" style="margin-top:10px">Pensamientos originales inspirados en valores japoneses; no son necesariamente proverbios tradicionales.</p></div>
+  <div class="card"><h2>Recordatorios próximos</h2><div id="homeReminders"></div></div>
+ </div>
+</section>
+
+<section class="page" id="reloj">
+ <div class="brand"><div><div class="brandname">Mi Vida <i class="seal">時</i></div><small>PLANIFICÁ TU TIEMPO</small></div><div class="clock" id="clock2">--:--</div></div>
+ <div class="heading"><div><div class="kicker">ORGANIZACIÓN</div><h1>Reloj</h1><div class="sub">De 00:00 a 24:00, a tu manera.</div></div><button class="btn" onclick="openEvent()">＋</button></div>
+ <div class="card"><div class="field"><label>Elegí el día</label><input class="date-input" id="filterDate" type="date" onchange="render()"></div><div id="allEvents"></div></div>
+ <div class="card" style="margin-top:12px"><h3>Notificaciones</h3><p class="helper">Permití las notificaciones para recibir avisos mientras la app está abierta. En iPhone, los avisos programados incluso con la app cerrada requieren notificaciones push y una PWA instalada desde la pantalla de inicio.</p><button class="btn light small" onclick="requestNotifications()">Activar permisos</button><span class="helper" id="notificationStatus"></span></div>
+</section>
+
+<section class="page" id="economia">
+ <div class="brand"><div><div class="brandname">Mi Vida <i class="seal">財</i></div><small>ORDENÁ TUS FINANZAS</small></div></div>
+ <div class="heading"><div><div class="kicker">EQUILIBRIO</div><h1>Economía</h1><div class="sub">Ingresos y gastos, bajo control.</div></div><button class="btn" onclick="newExpense()">＋ Gasto</button></div>
+ <div class="card">
+  <div class="field"><label>Ingreso mensual (editable)</label><input id="incomeInput" type="number" min="0" step="1000" onchange="updateIncome()" placeholder="Ingresá tu ingreso mensual"></div>
+  <div class="two"><div><div class="muted" style="font-size:11px">GASTOS</div><div class="big" id="expenseTotal">$0</div></div><div><div class="muted" style="font-size:11px">DISPONIBLE</div><div class="big positive" id="available">$0</div></div></div>
+  <div class="progress"><span id="budgetBar" style="width:0%"></span></div><div class="helper" id="budgetText">Cargá tus movimientos para ver el resumen.</div>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Movimientos</h2><div id="expenses"></div><button class="btn light small" onclick="newExpense()">＋ Agregar gasto</button><button class="btn light small" onclick="newIncome()">＋ Agregar ingreso extra</button></div>
+</section>
+
+<section class="page" id="objetivos">
+ <div class="brand"><div><div class="brandname">Mi Vida <i class="seal">目</i></div><small>UN PASO A LA VEZ</small></div></div>
+ <div class="heading"><div><div class="kicker">TUS METAS</div><h1>Objetivos</h1><div class="sub">Cada avance cuenta.</div></div><button class="btn" onclick="newGoal()">＋</button></div>
+ <div id="goals" class="stack"></div>
+</section>
+
+<section class="page" id="notas">
+ <div class="brand"><div><div class="brandname">Mi Vida <i class="seal">書</i></div><small>IDEAS PARA GUARDAR</small></div></div>
+ <div class="heading"><div><div class="kicker">PENSAMIENTOS</div><h1>Notas</h1><div class="sub">Un espacio tranquilo para escribir.</div></div></div>
+ <div class="card"><textarea id="notes" class="notearea" placeholder="Escribí tus ideas, planes o cualquier cosa que quieras recordar..." oninput="saveNotes()"></textarea><div class="helper">Se guarda automáticamente en este dispositivo.</div></div>
+</section>
+
+<nav class="bottom">
+ <button class="nav active" onclick="go('inicio',this)"><span class="ico">⌂</span><span>Inicio</span></button>
+ <button class="nav" onclick="go('reloj',this)"><span class="ico">◷</span><span>Reloj</span></button>
+ <button class="nav" onclick="go('economia',this)"><span class="ico">¥</span><span>Economía</span></button>
+ <button class="nav" onclick="go('objetivos',this)"><span class="ico">◎</span><span>Objetivos</span></button>
+ <button class="nav" onclick="go('notas',this)"><span class="ico">▤</span><span>Notas</span></button>
+</nav>
+</div>
+
+<div class="modal" id="modal"><div class="sheet">
+ <h2 id="modalTitle">Nueva actividad</h2>
+ <div id="eventFields">
+  <div class="field"><label>¿Qué tenés que hacer?</label><input id="eventName" placeholder="Ej.: trabajar, gimnasio, estudiar..."></div>
+  <div class="field"><label>Fecha</label><input id="eventDate" type="date"></div>
+  <div class="formgrid"><div class="field"><label>Desde</label><input id="eventStart" type="time" value="18:00"></div><div class="field"><label>Hasta</label><input id="eventEnd" type="time" value="19:00"></div></div>
+  <div class="field"><label>Avisarme</label><select id="notify"><option value="-1">Sin aviso</option><option value="0">A la hora</option><option value="5">5 minutos antes</option><option value="15" selected>15 minutos antes</option><option value="30">30 minutos antes</option><option value="60">1 hora antes</option></select></div>
+  <div class="field"><label>Detalle (opcional)</label><input id="eventDetail" placeholder="Más información..."></div>
+ </div>
+ <div class="actions"><button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveEvent()">Guardar</button></div>
+</div></div>
+<div class="modal" id="goalModal"><div class="sheet">
+ <h2 id="goalModalTitle">Nuevo objetivo</h2>
+ <div class="field"><label>¿Cuál es tu objetivo?</label><input id="goalName" type="text" maxlength="120" placeholder="Ej.: ahorrar para un viaje"></div>
+ <div class="field"><label>Progreso (0 a 100 %)</label><input id="goalProgress" type="number" min="0" max="100" step="1" value="0" inputmode="numeric"></div>
+ <div class="actions"><button class="btn light" onclick="closeGoalModal()">Cancelar</button><button class="btn" onclick="saveGoal()">Guardar objetivo</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+// Banco local de pensamientos originales en japonés, con traducción al español.
+// Se muestran 10 por día y el bloque cambia automáticamente al cambiar la fecha.
+const DAILY_PHRASES = [
+ ["一歩ずつ進めば、遠くへ行ける。","Si avanzás paso a paso, podés llegar muy lejos."],
+ ["今日の小さな努力が、明日の力になる。","El pequeño esfuerzo de hoy se convierte en la fuerza de mañana."],
+ ["失敗は終わりではなく、学びの始まり。","Equivocarse no es el final: es el comienzo de aprender."],
+ ["自分のペースで進めばいい。","Está bien avanzar a tu propio ritmo."],
+ ["続けることが、力になる。","La constancia se transforma en fortaleza."],
+ ["心を静かにして、次の一歩を見つけよう。","Calmá la mente y encontrá el próximo paso."],
+ ["雨の日のあとには、空が澄んでいく。","Después de los días de lluvia, el cielo vuelve a despejarse."],
+ ["小さな一歩にも、意味がある。","Incluso el paso más pequeño tiene sentido."],
+ ["昨日の自分より、少し成長しよう。","Intentá crecer un poco más que ayer."],
+ ["焦らず、あきらめず、前へ進もう。","Sin apuro y sin rendirte, seguí adelante."],
+ ["休むことも、前進の一部。","Descansar también es parte de avanzar."],
+ ["自分を信じる心が、道を開く。","La confianza en vos mismo puede abrir caminos."],
+ ["毎日の積み重ねが、未来をつくる。","Lo que construís cada día va formando tu futuro."],
+ ["完璧でなくても、始めることが大切。","No hace falta que sea perfecto; lo importante es empezar."],
+ ["今日できることを、今日やろう。","Hacé hoy lo que está a tu alcance hoy."],
+ ["変化を恐れず、新しい道を歩こう。","No temas al cambio: animate a caminar por un camino nuevo."],
+ ["静かな心に、良い考えが生まれる。","De una mente serena pueden nacer buenas ideas."],
+ ["比べるなら、昨日の自分と比べよう。","Si vas a compararte, comparate con quien eras ayer."],
+ ["夢に向かう道は、一歩から始まる。","El camino hacia un sueño comienza con un solo paso."],
+ ["困難の中にも、学びがある。","Incluso en las dificultades hay algo que aprender."],
+ ["自分の時間を大切にしよう。","Valorá tu tiempo."],
+ ["できることから、一つずつ。","Empezá por lo que sí podés hacer, de a una cosa a la vez."],
+ ["心に余白をつくれば、道が見えてくる。","Cuando dejás espacio en tu mente, empezás a ver el camino."],
+ ["続けた人だけが、見える景色がある。","Hay paisajes que solo descubre quien persevera."],
+ ["今日という日は、やり直すチャンス。","Este día es una nueva oportunidad para volver a intentarlo."],
+ ["小さな親切は、大きな温かさになる。","Un pequeño gesto amable puede dar mucha calidez."],
+ ["急がなくても、止まらなければ進んでいる。","Aunque no vayas rápido, si no te detenés, estás avanzando."],
+ ["自分の選択に、責任と誇りを持とう。","Asumí tus decisiones con responsabilidad y orgullo."],
+ ["心を整えれば、行動も整う。","Cuando ordenás tu mente, también se ordenan tus acciones."],
+ ["今日の一歩を大切に。","Dale valor al paso que das hoy."]
+];
+function renderDailyPhrases(){
+ const target=document.getElementById('dailyPhrases');
+ if(!target)return;
+ const today=todayISO();
+ const dayNumber=Math.floor(new Date(today+'T12:00:00').getTime()/86400000);
+ const start=((dayNumber%3)+3)%3*10;
+ const phrases=DAILY_PHRASES.slice(start,start+10);
+ const pretty=new Date(today+'T12:00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('phraseDate').textContent='Selección del '+pretty+' · Se renueva automáticamente cada día';
+ target.innerHTML=phrases.map((p,i)=>`<div class="phrase"><div class="phrase-num">PENSAMIENTO ${String(i+1).padStart(2,'0')}</div><div class="phrase-jp" lang="ja">${p[0]}</div><div class="phrase-es">${p[1]}</div></div>`).join('');
+}
+
+const KEY='miVidaAppV2';
+const fresh={events:[],tasks:[],expenses:[],goals:[],notes:'',income:800000};
+let data;
+try{data={...fresh,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{data={...fresh}}
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const money=n=>'$'+Math.round(Number(n)||0).toLocaleString('es-AR');
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function go(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function openEvent(){document.getElementById('eventName').value='';document.getElementById('eventDate').value=document.getElementById('filterDate')?.value||todayISO();document.getElementById('eventStart').value='18:00';document.getElementById('eventEnd').value='19:00';document.getElementById('notify').value='15';document.getElementById('eventDetail').value='';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveEvent(){const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value,start=document.getElementById('eventStart').value,end=document.getElementById('eventEnd').value;if(!name||!date)return toast('Completá actividad y fecha');if(end<=start)return toast('La hora de fin debe ser posterior al inicio');data.events.push({id:Date.now(),name,date,start,end,notify:+document.getElementById('notify').value,detail:document.getElementById('eventDetail').value,notified:false});data.events.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));save();closeModal();render();toast('Actividad guardada')}
+function removeEvent(id){if(!confirm('¿Eliminar esta actividad?'))return;data.events=data.events.filter(e=>e.id!==id);save();render();toast('Actividad eliminada')}
+function newTask(){const text=prompt('¿Qué tenés pendiente?');if(text?.trim()){data.tasks.push({id:Date.now(),text:text.trim(),done:false,date:todayISO()});save();render()}}
+function toggleTask(id){const t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();render()}
+function removeTask(id){if(!confirm('¿Eliminar este pendiente?'))return;data.tasks=data.tasks.filter(x=>x.id!==id);save();render();toast('Pendiente eliminado')}
+function newExpense(){const name=prompt('¿Qué gasto hiciste?');if(!name?.trim())return;const amount=Number(prompt('Monto en pesos:'));if(!(amount>0))return toast('Ingresá un monto válido');data.expenses.push({id:Date.now(),name:name.trim(),amount,date:todayISO(),type:'expense'});save();render();toast('Gasto agregado')}
+function newIncome(){const name=prompt('Concepto del ingreso:');if(!name?.trim())return;const amount=Number(prompt('Monto en pesos:'));if(!(amount>0))return toast('Ingresá un monto válido');data.expenses.push({id:Date.now(),name:name.trim(),amount,date:todayISO(),type:'income'});save();render();toast('Ingreso agregado')}
+function removeMovement(id){if(!confirm('¿Eliminar este movimiento?'))return;data.expenses=data.expenses.filter(x=>x.id!==id);save();render();toast('Movimiento eliminado')}
+function updateIncome(){data.income=Math.max(0,Number(document.getElementById('incomeInput').value)||0);save();render()}
+let editingGoalId=null;
+function newGoal(){editingGoalId=null;document.getElementById('goalModalTitle').textContent='Nuevo objetivo';document.getElementById('goalName').value='';document.getElementById('goalProgress').value='0';document.getElementById('goalModal').classList.add('open');setTimeout(()=>document.getElementById('goalName').focus(),150)}
+function editGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;editingGoalId=id;document.getElementById('goalModalTitle').textContent='Editar objetivo';document.getElementById('goalName').value=g.name;document.getElementById('goalProgress').value=g.progress;document.getElementById('goalModal').classList.add('open')}
+function closeGoalModal(){document.getElementById('goalModal').classList.remove('open');editingGoalId=null}
+function saveGoal(){const name=document.getElementById('goalName').value.trim();const raw=document.getElementById('goalProgress').value;const progress=Number(raw);if(!name)return toast('Escribí el nombre de tu objetivo');if(raw===''||!Number.isFinite(progress)||progress<0||progress>100)return toast('El progreso debe estar entre 0 y 100');if(editingGoalId!==null){const goal=data.goals.find(x=>x.id===editingGoalId);if(!goal)return toast('No se encontró ese objetivo');goal.name=name;goal.progress=progress}else{data.goals.push({id:Date.now(),name,progress})}try{save()}catch(error){return toast('No se pudo guardar. Revisá el espacio disponible del navegador.')}closeGoalModal();render();toast('Objetivo guardado')}
+
+function removeGoal(id){if(!confirm('¿Eliminar este objetivo?'))return;data.goals=data.goals.filter(x=>x.id!==id);save();render();toast('Objetivo eliminado')}
+function saveNotes(){data.notes=document.getElementById('notes').value;save()}
+function eventHTML(e,withDelete=true){return `<div class="item"><div class="item-time">${e.start}<br><span class="muted">${e.end}</span></div><div class="item-main"><strong>${escapeHTML(e.name)}</strong><small>${e.detail?escapeHTML(e.detail)+' · ':''}${e.notify<0?'Sin aviso':e.notify===0?'Aviso a la hora':e.notify+' min antes'}</small></div>${withDelete?`<button class="iconbtn" onclick="removeEvent(${e.id})" aria-label="Eliminar">×</button>`:''}</div>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ renderDailyPhrases();
+ const now=new Date(),iso=todayISO(),hm=now.toTimeString().slice(0,5);
+ document.getElementById('clock').textContent=hm;document.getElementById('clock2').textContent=hm;
+ document.getElementById('date').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('greeting').textContent=now.getHours()<12?'Buenos días':now.getHours()<19?'Buenas tardes':'Buenas noches';
+ document.getElementById('notes').value=data.notes||'';
+ const todays=data.events.filter(e=>e.date===iso).sort((a,b)=>a.start.localeCompare(b.start));
+ const current=todays.find(e=>e.start<=hm&&e.end>hm),next=todays.find(e=>e.start>hm);
+ document.getElementById('now').textContent=current?current.name:'Tiempo para vos';
+ document.getElementById('nowDetail').textContent=current?`${current.start} a ${current.end}${current.detail?' · '+current.detail:''}`:'No hay una actividad en curso.';
+ document.getElementById('next').textContent=next?`PRÓXIMO · ${next.start} — ${next.name}`:'No tenés más actividades programadas hoy.';
+ document.getElementById('metricEvents').textContent=todays.length;
+ const tasks=data.tasks.filter(t=>t.date===iso);document.getElementById('metricTasks').textContent=tasks.filter(t=>!t.done).length;
+ const future=data.events.filter(e=>e.date>=iso&&e.notify>=0).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ document.getElementById('metricReminders').textContent=future.length;
+ document.getElementById('todayEvents').innerHTML=todays.map(e=>eventHTML(e)).join('')||'<div class="empty">Todavía no programaste nada para hoy.</div>';
+ document.getElementById('todayTasks').innerHTML=tasks.map(t=>`<div class="item ${t.done?'done':''}"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="item-main"><strong>${escapeHTML(t.text)}</strong></div><button class="iconbtn" onclick="removeTask(${t.id})">×</button></div>`).join('')||'<div class="empty">No hay pendientes para hoy.</div>';
+ const rem=future.slice(0,5);const reminderHTML=rem.map(e=>`<div class="row"><span style="font-size:12px">${e.date===iso?'Hoy':new Date(e.date+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})} · ${e.start} — ${escapeHTML(e.name)}</span><span class="pill">${e.notify===0?'A la hora':e.notify+' min'}</span></div>`).join('')||'<div class="empty">No hay recordatorios programados.</div>';
+ document.getElementById('homeReminders').innerHTML=reminderHTML;
+ const filter=document.getElementById('filterDate');if(!filter.value)filter.value=iso;
+ const chosen=filter.value;const dayEvents=data.events.filter(e=>e.date===chosen).sort((a,b)=>a.start.localeCompare(b.start));
+ document.getElementById('allEvents').innerHTML=dayEvents.map(e=>eventHTML(e)).join('')||'<div class="empty">No hay actividades para este día. Tocá ＋ para agregar una.</div>';
+ const totalExpenses=data.expenses.filter(x=>x.type!=='income').reduce((s,x)=>s+x.amount,0),extraIncome=data.expenses.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ const available=(Number(data.income)||0)+extraIncome-totalExpenses;
+ document.getElementById('incomeInput').value=data.income??0;
+ document.getElementById('expenseTotal').textContent=money(totalExpenses);document.getElementById('available').textContent=money(available);
+ const used=data.income>0?Math.min(100,totalExpenses/data.income*100):0;document.getElementById('budgetBar').style.width=used+'%';document.getElementById('budgetText').textContent=data.income>0?`${used.toFixed(1)}% del ingreso mensual utilizado`:'Ingresá tu ingreso mensual para calcular el porcentaje.';
+ document.getElementById('expenses').innerHTML=data.expenses.slice().reverse().map(x=>`<div class="item"><div class="item-main"><strong>${escapeHTML(x.name)}</strong><small>${x.date} · ${x.type==='income'?'Ingreso extra':'Gasto'}</small></div><strong class="${x.type==='income'?'positive':'negative'}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong><button class="iconbtn" onclick="removeMovement(${x.id})">×</button></div>`).join('')||'<div class="empty">Todavía no cargaste movimientos.</div>';
+ document.getElementById('homeAvailable').textContent=money(available);
+ document.getElementById('goals').innerHTML=data.goals.map(g=>`<div class="card"><div class="row" style="padding-top:0"><h2 style="margin:0;flex:1">${escapeHTML(g.name)}</h2><button class="iconbtn" onclick="removeGoal(${g.id})" aria-label="Eliminar objetivo">×</button></div><div class="progress"><span style="width:${g.progress}%"></span></div><div class="row"><span class="muted" style="font-size:12px">${g.progress}% completado</span><button class="btn light small" onclick="editGoal(${g.id})">Actualizar progreso</button></div></div>`).join('')||'<div class="card empty">Todavía no tenés objetivos. Agregá el primero con ＋.</div>';
+ const ns=document.getElementById('notificationStatus');if(ns)ns.textContent=('Notification'in window)?` Estado: ${Notification.permission}.`:' Las notificaciones no están disponibles en este navegador.';
+}
+async function requestNotifications(){if(!('Notification'in window)){toast('Este navegador no admite notificaciones');return}const p=await Notification.requestPermission();render();toast(p==='granted'?'Permiso de notificaciones activado':'No se habilitaron las notificaciones')}
+function checkNotifications(){if(!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),today=todayISO(),hm=now.toTimeString().slice(0,5);data.events.forEach(e=>{if(e.date!==today||e.notify<0||e.notified)return;const [h,m]=e.start.split(':').map(Number);const target=new Date();target.setHours(h,m-e.notify,0,0);if(now>=target&&now<new Date(target.getTime()+60000)){e.notified=true;save();new Notification('Mi Vida',{body:`${e.name} · ${e.start}`})}})}
+render();setInterval(()=>{render();checkNotifications()},30000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
