@@ -1,0 +1,10 @@
+{
+  "name": "Mi Vida",
+  "short_name": "Mi Vida",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#0b0d13",
+  "description": "Agenda personal, recordatorios, economía, objetivos y notas."
+}
